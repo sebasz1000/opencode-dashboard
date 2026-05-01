@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AdminHub - Dashboard administrativo moderno con análisis en tiempo real, gestión de usuarios y métricas de negocio">
+  <meta name="theme-color" content="#3b82f6">
+  <title>Dashboard | AdminHub</title>
+  <link rel="canonical" href="https://adminhub.example.com/index.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dashboard | AdminHub">
+  <meta property="og:description" content="Dashboard administrativo moderno con análisis en tiempo real">
+  <meta property="og:url" content="https://adminhub.example.com/index.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dashboard | AdminHub">
+  <meta name="twitter:description" content="Dashboard administrativo moderno con análisis en tiempo real">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AdminHub Dashboard",
+    "description": "Dashboard administrativo moderno con análisis en tiempo real, gestión de usuarios y métricas de negocio",
+    "url": "https://adminhub.example.com",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "AdminHub",
+      "url": "https://adminhub.example.com"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menú de navegación">
+      <div class="sidebar__header">
+        <a href="/" class="sidebar__logo">
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span class="sidebar__brand">AdminHub</span>
+        </a>
+        <button class="sidebar__toggle" id="sidebarToggle" aria-label="Colapsar menu" aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+      
+      <nav class="sidebar__nav">
+        <ul class="sidebar__menu" role="menu">
+          <li class="sidebar__item" role="menuitem">
+            <a href="index.html" class="sidebar__link sidebar__link--active">
+              <svg class="sidebar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="sidebar__item" role="menuitem">
+            <a href="users.html" class="sidebar__link">
+              <svg class="sidebar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span>Usuarios</span>
+            </a>
+          </li>
+          <li class="sidebar__item" role="menuitem">
+            <a href="#" class="sidebar__link">
+              <svg class="sidebar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4a2 2 0 0 0-1 1.73v6a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+              <span>Productos</span>
+            </a>
+          </li>
+          <li class="sidebar__item" role="menuitem">
+            <a href="#" class="sidebar__link">
+              <svg class="sidebar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>Reportes</span>
+            </a>
+          </li>
+          <li class="sidebar__item" role="menuitem">
+            <a href="settings.html" class="sidebar__link">
+              <svg class="sidebar__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span>Ajustes</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar__footer">
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="theme-toggle__label">Tema</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main" id="main-content" tabindex="-1">
+      <header class="header">
+        <div class="header__search">
+          <svg class="header__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" class="header__search-input" placeholder="Buscar..." aria-label="Buscar en el dashboard">
+        </div>
+        
+        <div class="header__actions">
+          <button class="header__notification" aria-label="Notificaciones">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="header__notification-badge">3</span>
+          </button>
+          
+          <div class="header__profile">
+            <button class="header__profile-btn" aria-label="Menu de perfil" aria-expanded="false">
+              <img class="header__avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ccc'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cellipse cx='12' cy='20' rx='6' ry='4'/%3E%3C/svg%3E" alt="Avatar de usuario">
+              <span class="header__username">Juan Pérez</span>
+              <svg class="header__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="header__dropdown" role="menu">
+              <a href="#" class="header__dropdown-item" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Perfil
+              </a>
+              <a href="settings.html" class="header__dropdown-item" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                Ajustes
+              </a>
+              <hr class="header__dropdown-divider">
+              <a href="#" class="header__dropdown-item header__dropdown-item--logout" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                  <polyline points="16 17 21 12 16 7"/>
+                  <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                Cerrar Sesión
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="welcome">
+          <h1 class="welcome__title">Dashboard</h1>
+          <p class="welcome__subtitle">Bienvenido de nuevo, Juan</p>
+        </section>
+
+        <section class="kpis" aria-label="Indicadores clave de rendimiento">
+          <article class="kpi-card">
+            <div class="kpi-card__header">
+              <div class="kpi-card__icon kpi-card__icon--users">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <span class="kpi-card__trend kpi-card__trend--up">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                </svg>
+                +12%
+              </span>
+            </div>
+            <div class="kpi-card__value">12,345</div>
+            <div class="kpi-card__label">Usuarios Totales</div>
+            <div class="kpi-card__chart">
+              <svg class="kpi-card__sparkline" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <polyline fill="none" stroke="currentColor" stroke-width="2" points="0,25 15,20 30,22 45,15 60,18 75,10 100,5"/>
+              </svg>
+            </div>
+          </article>
+          
+          <article class="kpi-card">
+            <div class="kpi-card__header">
+              <div class="kpi-card__icon kpi-card__icon--revenue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="12" y1="1" x2="12" y2="23"/>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+              </div>
+              <span class="kpi-card__trend kpi-card__trend--up">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                </svg>
+                +8.2%
+              </span>
+            </div>
+            <div class="kpi-card__value">$84,320</div>
+            <div class="kpi-card__label">Ingresos del Mes</div>
+            <div class="kpi-card__chart">
+              <svg class="kpi-card__sparkline" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <polyline fill="none" stroke="currentColor" stroke-width="2" points="0,20 20,22 35,18 50,20 70,12 85,15 100,8"/>
+              </svg>
+            </div>
+          </article>
+          
+          <article class="kpi-card">
+            <div class="kpi-card__header">
+              <div class="kpi-card__icon kpi-card__icon--orders">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+              </div>
+              <span class="kpi-card__trend kpi-card__trend--down">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/>
+                </svg>
+                -2.4%
+              </span>
+            </div>
+            <div class="kpi-card__value">1,892</div>
+            <div class="kpi-card__label">Pedidos</div>
+            <div class="kpi-card__chart">
+              <svg class="kpi-card__sparkline" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <polyline fill="none" stroke="currentColor" stroke-width="2" points="0,15 15,18 30,12 45,20 60,16 75,22 100,18"/>
+              </svg>
+            </div>
+          </article>
+          
+          <article class="kpi-card">
+            <div class="kpi-card__header">
+              <div class="kpi-card__icon kpi-card__icon--conversion">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+              </div>
+              <span class="kpi-card__trend kpi-card__trend--up">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                </svg>
+                +5.1%
+              </span>
+            </div>
+            <div class="kpi-card__value">3.24%</div>
+            <div class="kpi-card__label">Tasa de Conversión</div>
+            <div class="kpi-card__chart">
+              <svg class="kpi-card__sparkline" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <polyline fill="none" stroke="currentColor" stroke-width="2" points="0,22 20,18 40,20 60,14 80,16 100,10"/>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <section class="charts" aria-label="Visualización de datos">
+          <div class="chart-container">
+            <div class="chart-header">
+              <h2 class="chart-title">Ingresos Semanales</h2>
+              <div class="chart-actions">
+                <button class="chart-action" aria-label="Descargar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="chart-body">
+              <div class="bar-chart" role="img" aria-label="Gráfica de ingresos semanales">
+                <div class="bar-chart__y-axis">
+                  <span>$30k</span>
+                  <span>$20k</span>
+                  <span>$10k</span>
+                  <span>$0</span>
+                </div>
+                <div class="bar-chart__grid">
+                  <div class="bar-chart__bars">
+                    <div class="bar" style="--height: 75%; --delay: 0">
+                      <span class="bar__tooltip">$22,500</span>
+                    </div>
+                    <div class="bar" style="--height: 60%; --delay: 1">
+                      <span class="bar__tooltip">$18,000</span>
+                    </div>
+                    <div class="bar" style="--height: 85%; --delay: 2">
+                      <span class="bar__tooltip">$25,500</span>
+                    </div>
+                    <div class="bar" style="--height: 45%; --delay: 3">
+                      <span class="bar__tooltip">$13,500</span>
+                    </div>
+                    <div class="bar" style="--height: 90%; --delay: 4">
+                      <span class="bar__tooltip">$27,000</span>
+                    </div>
+                    <div class="bar" style="--height: 70%; --delay: 5">
+                      <span class="bar__tooltip">$21,000</span>
+                    </div>
+                    <div class="bar" style="--height: 55%; --delay: 6">
+                      <span class="bar__tooltip">$16,500</span>
+                    </div>
+                  </div>
+                  <div class="bar-chart__x-axis">
+                    <span>Lun</span>
+                    <span>Mar</span>
+                    <span>Mié</span>
+                    <span>Jue</span>
+                    <span>Vie</span>
+                    <span>Sáb</span>
+                    <span>Dom</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <div class="chart-header">
+              <h2 class="chart-title">Distribución por Categoría</h2>
+            </div>
+            <div class="chart-body donut-chart-container">
+              <div class="donut-chart" role="img" aria-label="Gráfica de distribución por categoría">
+                <svg viewBox="0 0 100 100" class="donut-chart__svg">
+                  <circle class="donut-chart__ring" cx="50" cy="50" r="40"/>
+                  <circle class="donut-chart__segment donut-chart__segment--electronics" cx="50" cy="50" r="40" style="--offset: 0; --value: 35"/>
+                  <circle class="donut-chart__segment donut-chart__segment--clothing" cx="50" cy="50" r="40" style="--offset: 35; --value: 28"/>
+                  <circle class="donut-chart__segment donut-chart__segment--home" cx="50" cy="50" r="40" style="--offset: 63; --value: 22"/>
+                  <circle class="donut-chart__segment donut-chart__segment--other" cx="50" cy="50" r="40" style="--offset: 85; --value: 15"/>
+                </svg>
+                <div class="donut-chart__center">
+                  <span class="donut-chart__total">8,432</span>
+                  <span class="donut-chart__label">Total</span>
+                </div>
+              </div>
+              <div class="donut-chart__legend">
+                <div class="donut-chart__legend-item">
+                  <span class="donut-chart__legend-color donut-chart__legend-color--electronics"></span>
+                  <span class="donut-chart__legend-label">Electrónica</span>
+                  <span class="donut-chart__legend-value">35%</span>
+                </div>
+                <div class="donut-chart__legend-item">
+                  <span class="donut-chart__legend-color donut-chart__legend-color--clothing"></span>
+                  <span class="donut-chart__legend-label">Ropa</span>
+                  <span class="donut-chart__legend-value">28%</span>
+                </div>
+                <div class="donut-chart__legend-item">
+                  <span class="donut-chart__legend-color donut-chart__legend-color--home"></span>
+                  <span class="donut-chart__legend-label">Hogar</span>
+                  <span class="donut-chart__legend-value">22%</span>
+                </div>
+                <div class="donut-chart__legend-item">
+                  <span class="donut-chart__legend-color donut-chart__legend-color--other"></span>
+                  <span class="donut-chart__legend-label">Otros</span>
+                  <span class="donut-chart__legend-value">15%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="table-section" aria-label="Tabla de pedidos recientes">
+          <div class="table-container">
+            <div class="table-header">
+              <h2 class="table-title">Pedidos Recientes</h2>
+              <button class="table-action">
+                Ver Todo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Producto</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Monto</th>
+                    <th scope="col">Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#ORD-001</td>
+                    <td>
+                      <div class="table-user">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ccc'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cellipse cx='12' cy='20' rx='6' ry='4'/%3E%3C/svg%3E" alt="">
+                        <span>María García</span>
+                      </div>
+                    </td>
+                    <td>Laptop Pro 15"</td>
+                    <td>28 Abr 2026</td>
+                    <td>$1,299.00</td>
+                    <td><span class="status status--completed">Completado</span></td>
+                  </tr>
+                  <tr>
+                    <td>#ORD-002</td>
+                    <td>
+                      <div class="table-user">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ccc'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cellipse cx='12' cy='20' rx='6' ry='4'/%3E%3C/svg%3E" alt="">
+                        <span>Carlos Ruiz</span>
+                      </div>
+                    </td>
+                    <td>Monitor 27" 4K</td>
+                    <td>27 Abr 2026</td>
+                    <td>$449.00</td>
+                    <td><span class="status status--processing">Procesando</span></td>
+                  </tr>
+                  <tr>
+                    <td>#ORD-003</td>
+                    <td>
+                      <div class="table-user">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ccc'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cellipse cx='12' cy='20' rx='6' ry='4'/%3E%3C/svg%3E" alt="">
+                        <span>Ana López</span>
+                      </div>
+                    </td>
+                    <td>Teclado Mecánico</td>
+                    <td>27 Abr 2026</td>
+                    <td>$159.00</td>
+                    <td><span class="status status--shipped">Enviado</span></td>
+                  </tr>
+                  <tr>
+                    <td>#ORD-004</td>
+                    <td>
+                      <div class="table-user">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ccc'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cellipse cx='12' cy='20' rx='6' ry='4'/%3E%3C/svg%3E" alt="">
+                        <span>Pedro Sánchez</span>
+                      </div>
+                    </td>
+                    <td>Auriculares</td>
+                    <td>26 Abr 2026</td>
+                    <td>$299.00</td>
+                    <td><span class="status status--pending">Pendiente</span></td>
+                  </tr>
+                  <tr>
+                    <td>#ORD-005</td>
+                    <td>
+                      <div class="table-user">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ccc'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cellipse cx='12' cy='20' rx='6' ry='4'/%3E%3C/svg%3E" alt="">
+                        <span>Laura Martín</span>
+                      </div>
+                    </td>
+                    <td>Webcam HD</td>
+                    <td>26 Abr 2026</td>
+                    <td>$89.00</td>
+                    <td><span class="status status--completed">Completado</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
